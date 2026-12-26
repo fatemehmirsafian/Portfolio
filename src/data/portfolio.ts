@@ -28,7 +28,6 @@ export type ProjectItem = {
   area: LocalizedText;
   status: LocalizedText;
   image: string;
-  /** Controls natural masonry frame ratio to match each render without harsh cropping */
   aspect: "landscape" | "portrait" | "standard";
   summary: LocalizedText;
   materials: LocalizedText[];
@@ -54,61 +53,70 @@ export const PROFILE = {
   monogram: "FM",
   studioTag: {
     fa: "استودیو معماری و طراحی فضایی",
-    en: "Architectural & Spatial Design Studio",
+    en: "Architecture & Spatial Studio",
   },
+  /** Struxora-style warm editorial headline (replaces oversized name) */
   roleHeadline: {
-    fa: "خلق فضاهایی ماندگار در تلاقی نور، مصالح و آرامش",
-    en: "Crafting timeless spaces where light, matter, and stillness converge",
+    fa: "طراحی فضاهایی که حس اصالت، آرامش و زندگی دارند.",
+    en: "Designing Spaces That Feel Timeless and Alive.",
   },
   /** Sample hero intro — edit anytime */
   heroLead: {
-    fa: "طراحی معماری معاصر، نماهای شاخص شهری، فضاهای داخلی مینیمال و ویلاهای خصوصی با رویکردی دقیق، زمینه‌گرا و متمرکز بر کیفیت تجربه زیسته.",
-    en: "Contemporary architecture, sculptural urban facades, refined minimalist interiors, and bespoke private villas shaped with precision and quiet luxury.",
+    fa: "خلق فضاهای معماری، نماهای معاصر، دکوراسیون داخلی و ویلاهای اختصاصی با ترکیب عملکرد هوشمندانه، مصالح اصیل و توجه دقیق به جزئیات.",
+    en: "Thoughtful architecture, expressive urban facades, serene interiors, and private villas crafted where proportion, natural light, and tactile materials meet.",
   },
   specializations: [
-    { fa: "معماری", en: "Architecture" },
-    { fa: "طراحی نما", en: "Facade Design" },
-    { fa: "طراحی داخلی", en: "Interior Design" },
-    { fa: "طراحی ویلا", en: "Villa Design" },
-  ] as LocalizedText[],
+    {
+      index: "01",
+      title: { fa: "معماری و ویلا", en: "Villa & Architecture" },
+      caption: { fa: "فضاهای مسکونی و ویلایی", en: "Residences & retreats" },
+    },
+    {
+      index: "02",
+      title: { fa: "طراحی نما", en: "Facade Design" },
+      caption: { fa: "پوسته‌های ماندگار شهری", en: "Urban envelopes" },
+    },
+    {
+      index: "03",
+      title: { fa: "طراحی داخلی", en: "Interior Design" },
+      caption: { fa: "آرامش و جزئیات دقیق", en: "Refined living spaces" },
+    },
+  ],
   /** Sample biography — edit anytime */
   bioTitle: {
-    fa: "معماری به‌مثابه هنرِ سکوت، تناسب و جزئیات دقیق",
-    en: "Architecture as the quiet discipline of proportion, shadow, and craft",
+    fa: "فضاهایی با هدف. طراحی با معنا و ماندگاری.",
+    en: "Spaces With Purpose. Architecture With Meaning.",
   },
   bioParagraphs: [
     {
-      fa: "فاطمه میرصفیان معمار و طراح فضایی با تمرکز بر طراحی معماری مسکونی، طراحی نما، معماری داخلی و ویلاهای مدرن است. در هر پروژه، فرم و عملکرد با احترام به بستر، اقلیم، نور طبیعی و بافت مصالح اصیل مانند سنگ، چوب، بتن اکسپوز و فلزات برنزی در هم می‌آمیزند.",
-      en: "Fatemeh Mirsafian is an architect and spatial designer focused on contemporary residential architecture, sculptural facades, minimalist interiors, and private villas. Each project balances clarity of form with context, daylight, and honest tactile materials such as basalt, travertine, timber, and bronze.",
+      fa: "فاطمه میرصفیان معمار و طراح فضایی با تمرکز بر معماری مسکونی، طراحی نما، معماری داخلی و طراحی ویلاهای مدرن است. رویکرد طراحی بر پایه پیوند میان هندسه دقیق، نور طبیعی و مصالح گرم و ماندگار شکل می‌گیرد تا هر فضا شخصیتی منحصربه‌فرد و آرامش‌بخش داشته باشد.",
+      en: "Fatemeh Mirsafian is an architect and spatial designer specializing in residential architecture, contemporary facades, minimalist interiors, and private villas. Every project blends architectural precision, natural daylight, and honest materials to shape enduring spaces.",
     },
     {
-      fa: "از نخستین کانسپت و نقشه‌های فاز یک و دو تا نظارت بر جزئیات اجرایی، هدف ما خلق فضاهایی است که گذر زمان بر اصالت و زیبایی آن‌ها نیفزاید که هیچ، بلکه کیفیت زندگی ساکنان را هر روز ارتقا دهد. (این متن نمونه است و می‌توانید به‌سادگی در فایل src/data/portfolio.ts آن را ویرایش کنید.)",
-      en: "From initial concept studies and schematic drafting through detailed technical documentation and site refinement, every decision aims to elevate everyday living with enduring calm. (Sample copy — easily editable in src/data/portfolio.ts.)",
+      fa: "از نخستین اتودهای کانسپت و نقشه‌های فاز یک و دو تا جزئیات اجرایی، تمامی بخش‌ها با نگاهی یکپارچه هدایت می‌شوند تا کیفیت فضایی و آسایش کارفرما در بالاترین سطح تحقق یابد. (این متن نمونه است و از فایل src/data/portfolio.ts قابل ویرایش است.)",
+      en: "From initial spatial concepts and technical drawings through material curation and execution details, each stage is guided with clarity and care. (Sample copy — easily editable in src/data/portfolio.ts.)",
     },
   ] as LocalizedText[],
-  quote: {
-    fa: "«جزئیات، جزئیات نیستند؛ آن‌ها خودِ معماری را می‌سازند.»",
-    en: "“Elegance is born when every structural line serves light, silence, and human ritual.”",
-  },
+  highlights: [
+    { fa: "معماری، نما و داخلی زیر یک نگاه واحد", en: "Architecture, facade & interiors under one vision" },
+    { fa: "انتخاب دقیق مصالح طبیعی و ماندگار", en: "Curated natural stone, timber & warm textures" },
+    { fa: "طراحی اختصاصی متناسب با سبک زندگی کارفرما", en: "Tailored layouts shaped around human ritual" },
+  ] as LocalizedText[],
   /** Sample metrics — edit anytime */
   stats: [
-    { value: "8+", label: { fa: "سال تجربه طراحی و اجرا", en: "Years of Experience" } },
-    { value: "35+", label: { fa: "پروژه مسکونی و ویلایی", en: "Projects Designed" } },
+    { value: "35+", label: { fa: "پروژه طراحی‌شده", en: "Projects Designed" } },
+    { value: "8+", label: { fa: "سال تجربه تخصصی", en: "Years of Experience" } },
     { value: "4", label: { fa: "حوزه تخصصی معماری", en: "Core Disciplines" } },
-    { value: "100%", label: { fa: "طراحی اختصاصی و سفارشی", en: "Bespoke Approach" } },
+    { value: "100%", label: { fa: "طراحی سفارشی و دقیق", en: "Bespoke Detailing" } },
   ],
-  heroImage: "/images/villa-lavasan.jpg",
-  heroCoordinates: "35.8185° N, 51.6305° E",
+  heroImage: "/images/interior-elahieh.jpg",
+  aboutImage: "/images/arch-kordan.jpg",
   contact: {
     email: "fatememirsafian@outlook.com",
     phoneDisplay: "+98 903 821 2766",
     phoneHref: "tel:+989038212766",
     whatsappHref: "https://wa.me/989038212766",
     linkedinHref: "https://www.linkedin.com/in/fatemeh-mirsafian-807435219",
-    /** Add your Instagram URL and handle when ready */
-    instagramHref: "",
-    instagramHandle: "@fatemehmirsafian.arch",
-    /** Editable city & country */
     city: {
       fa: "تهران، ایران",
       en: "Tehran, Iran",
@@ -124,8 +132,8 @@ export const EXPERTISE: ExpertiseItem[] = [
     title: { fa: "معماری", en: "Architecture" },
     subtitle: { fa: "طراحی کانسپت تا فاز دو", en: "Concept to Construction Docs" },
     description: {
-      fa: "طراحی جامع ساختمان‌های مسکونی، بوتیک و فرهنگی با درک عمیق از اقلیم، سازه، سیرکولاسیون فضایی و هماهنگی کامل با بستر شهری.",
-      en: "Holistic residential, boutique, and cultural architecture driven by site topography, daylight geometry, structural honesty, and spatial flow.",
+      fa: "طراحی جامع ساختمان‌های مسکونی و بوتیک با درک عمیق از اقلیم، سازه، سیرکولاسیون فضایی و تناسبات ماندگار.",
+      en: "Holistic residential and boutique architecture driven by site context, daylight geometry, structural clarity, and spatial flow.",
     },
     deliverables: [
       { fa: "مطالعات کانسپت و سایت", en: "Site & Concept Studies" },
@@ -140,8 +148,8 @@ export const EXPERTISE: ExpertiseItem[] = [
     title: { fa: "طراحی نما", en: "Facade Design" },
     subtitle: { fa: "پوسته معاصر و هویت بصری", en: "Architectural Envelopes" },
     description: {
-      fa: "خلق نماهای مدرن و ماندگار با ترکیب هوشمندانه سنگ، آجر دست‌ساز، چوب ترمو، شیشه و لوورهای برنزی همراه با طراحی نورپردازی شبانه.",
-      en: "Expressive urban facades pairing natural stone, handmade brick, timber, glazing, and anodized bronze louvers with curated twilight lighting.",
+      fa: "خلق نماهای مدرن و اصیل با ترکیب هوشمندانه سنگ طبیعی، آجر، چوب و شیشه همراه با طراحی نورپردازی شبانه.",
+      en: "Expressive urban facades pairing natural stone, brick, warm timber, and architectural glazing with curated night lighting.",
     },
     deliverables: [
       { fa: "ریتم، تناسبات و مصالح", en: "Material & Rhythm Studies" },
@@ -154,10 +162,10 @@ export const EXPERTISE: ExpertiseItem[] = [
     index: "03",
     icon: "sofa",
     title: { fa: "طراحی داخلی", en: "Interior Design" },
-    subtitle: { fa: "آرامش مینیمال و لوکس", en: "Minimalist Luxury Interiors" },
+    subtitle: { fa: "فضاهای گرم، مینیمال و آرام", en: "Warm Minimalist Interiors" },
     description: {
-      fa: "طراحی دقیق فضاهای داخلی مسکونی و پنت‌هاوس با تمرکز بر نور مخفی، کابینت‌کاری سفارشی، بافت‌های طبیعی و انتخاب مبلمان هماهنگ.",
-      en: "Tailored interiors and penthouses emphasizing concealed linear lighting, bespoke millwork, tactile surfaces, and curated furniture compositions.",
+      fa: "طراحی دقیق فضاهای داخلی مسکونی و پنت‌هاوس با پالت مصالح گرم، نورپردازی لایه‌بندی‌شده، نجاری سفارشی و چیدمان هماهنگ.",
+      en: "Tailored interiors emphasizing warm natural palettes, layered lighting, bespoke millwork, and calm spatial harmony.",
     },
     deliverables: [
       { fa: "پالت رنگ و مصالح داخلی", en: "FF&E & Material Boards" },
@@ -170,10 +178,10 @@ export const EXPERTISE: ExpertiseItem[] = [
     index: "04",
     icon: "home",
     title: { fa: "طراحی ویلا", en: "Villa Design" },
-    subtitle: { fa: "پیوند معماری و طبیعت", en: "Landscape-Integrated Living" },
+    subtitle: { fa: "پیوند یکپارچه معماری و طبیعت", en: "Landscape-Integrated Villas" },
     description: {
-      fa: "طراحی ویلاهای کوهستانی و ساحلی با کنسول‌های شاخص، پنجره‌های تمام‌قد، استخرهای بی‌نهایت و طراحی محوطه یکپارچه برای تجربه‌ای آرام و منحصربه‌فرد.",
-      en: "Mountain and coastal residences crafted with cantilevered planes, expansive glazing, infinity pools, and serene courtyard landscapes.",
+      fa: "طراحی ویلاهای کوهستانی و ساحلی با بازشوهای وسیع، تراس‌های سایه‌انداز، استخر و حیاط‌پردازی هم‌نشین با طبیعت.",
+      en: "Mountain and coastal residences crafted with cantilevered planes, expansive glazing, pools, and serene courtyard landscapes.",
     },
     deliverables: [
       { fa: "جانمایی ویلا و محوطه‌سازی", en: "Masterplan & Landscape" },
@@ -183,12 +191,6 @@ export const EXPERTISE: ExpertiseItem[] = [
   },
 ];
 
-/**
- * Sample portfolio projects.
- * To replace with your real projects:
- * 1. Drop your image files into `public/images/`
- * 2. Update the fields and `image` path below (e.g., "/images/my-villa.jpg")
- */
 export const PROJECTS: ProjectItem[] = [
   {
     id: "villa-lavasan",
@@ -204,17 +206,17 @@ export const PROJECTS: ProjectItem[] = [
     aspect: "landscape",
     featured: true,
     summary: {
-      fa: "ویلایی با کنسول‌های افقی بتن اکسپوز ذغالی و سنگ بازالت تیره که با سقف چوب سدر گرم و استخر بی‌نهایت، منظره کوهستان‌های لواسان را در انعکاس شبانه خود جای می‌دهد.",
-      en: "A cantilevered modern mountain residence rendered in dark basalt, board-formed charcoal concrete, and warm oiled cedar soffits, anchored by a frameless infinity pool mirroring the twilight ridge.",
+      fa: "ویلایی با کنسول‌های افقی بتن و سنگ بازالت و سقف چوب سدر گرم که با استخر بی‌نهایت، منظره کوهستان‌های لواسان را در خود بازتاب می‌دهد.",
+      en: "A cantilevered modern mountain residence rendered in basalt, architectural concrete, and warm oiled cedar soffits, anchored by a frameless infinity pool.",
     },
     materials: [
-      { fa: "سنگ بازالت تیره", en: "Dark Basalt" },
-      { fa: "بتن اکسپوز ذغالی", en: "Charcoal Concrete" },
-      { fa: "چوب سدر طبیعی", en: "Oiled Cedar" },
-      { fa: "شیشه تمام‌قد کم‌آهن", en: "Low-Iron Glazing" },
+      { fa: "سنگ بازالت طبیعی", en: "Natural Basalt" },
+      { fa: "بتن اکسپوز", en: "Architectural Concrete" },
+      { fa: "چوب سدر گرم", en: "Warm Oiled Cedar" },
+      { fa: "شیشه تمام‌قد", en: "Floor-to-Ceiling Glazing" },
     ],
     deliverables: [
-      { fa: "معماری و سازه کانسپچوال", en: "Full Villa Architecture" },
+      { fa: "معماری کامل ویلا", en: "Full Villa Architecture" },
       { fa: "محوطه‌سازی و استخر", en: "Landscape & Pool Design" },
       { fa: "طراحی نورپردازی نما", en: "Twilight Lighting Plan" },
     ],
@@ -222,7 +224,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "facade-zafaranieh",
     index: "02",
-    title: { fa: "نمای اُبسیدین زعفرانیه", en: "Zafaranieh Obsidian Facade" },
+    title: { fa: "نمای سنگی زعفرانیه", en: "Zafaranieh Residence Facade" },
     category: "facade",
     categoryLabel: { fa: "طراحی نما", en: "Facade Design" },
     location: { fa: "زعفرانیه، تهران", en: "Zafaranieh, Tehran" },
@@ -233,13 +235,13 @@ export const PROJECTS: ProjectItem[] = [
     aspect: "portrait",
     featured: true,
     summary: {
-      fa: "پوسته مسکونی معاصر با ستون‌های سنگی تراورتن تیره، لوورهای عمودی برنز آنودایزشده و تراس‌های سبز عمیق که حریم خصوصی و بازی نور در طول شبانه‌روز را متعادل می‌سازد.",
-      en: "A vertical residential facade composed of honed dark travertine piers, slender anodized bronze fins, and recessed planted loggias balancing privacy, thermal comfort, and dramatic night illumination.",
+      fa: "پوسته مسکونی معاصر با ستون‌های سنگی تراورتن، لوورهای عمودی برنزی و تراس‌های سبز عمیق که حریم خصوصی و بازی نور را متعادل می‌سازد.",
+      en: "A vertical residential facade composed of honed travertine piers, slender bronze fins, and recessed planted loggias balancing privacy and natural light.",
     },
     materials: [
-      { fa: "تراورتن هوند تیره", en: "Honed Dark Travertine" },
+      { fa: "تراورتن هوند", en: "Honed Travertine" },
       { fa: "لوور برنز آنودایز", en: "Anodized Bronze Fins" },
-      { fa: "فلاورباکس سبز", en: "Integrated Planters" },
+      { fa: "تراس‌های سبز", en: "Integrated Planters" },
       { fa: "کرتین‌وال گرم", en: "Bronze Curtain Wall" },
     ],
     deliverables: [
@@ -251,7 +253,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: "interior-elahieh",
     index: "03",
-    title: { fa: "دکوراسیون پنت‌هاوس الهیه", en: "Elahieh Penthouse Salon" },
+    title: { fa: "پنت‌هاوس الهیه", en: "Elahieh Penthouse Salon" },
     category: "interior",
     categoryLabel: { fa: "طراحی داخلی", en: "Interior Design" },
     location: { fa: "الهیه، تهران", en: "Elahieh, Tehran" },
@@ -262,14 +264,14 @@ export const PROJECTS: ProjectItem[] = [
     aspect: "landscape",
     featured: true,
     summary: {
-      fa: "نشیمن دوبلکس مینیمال با دیوار شومینه یکپارچه از سنگ تراورتن سیلور، پانل‌های چوب بلوط دودی، نرده برنزی معلق و نورپردازی خطی گرم در تقابل با چشم‌انداز شفق تهران.",
-      en: "A serene double-height penthouse living salon defined by a monolithic silver travertine fireplace, fluted smoked oak millwork, a champagne-bronze floating stair, and soft recessed cove light.",
+      fa: "نشیمن دوبلکس مینیمال با دیوار شومینه یکپارچه از سنگ تراورتن، پانل‌های چوب بلوط، پله معلق و مبلمان با بافت‌های گرم و روشن.",
+      en: "A serene double-height living salon defined by a monolithic travertine fireplace, fluted oak millwork, floating stair, and soft bouclé seating.",
     },
     materials: [
-      { fa: "تراورتن سیلور بوک‌مچ", en: "Silver Travertine" },
-      { fa: "چوب بلوط دودی", en: "Smoked Oak" },
-      { fa: "برنز برس‌خورده", en: "Brushed Bronze" },
-      { fa: "سنگ اُبسیدین مات", en: "Honed Obsidian Marble" },
+      { fa: "تراورتن سیلور", en: "Silver Travertine" },
+      { fa: "چوب بلوط گرم", en: "Smoked Oak" },
+      { fa: "پارچه بوکله کرم", en: "Warm Cream Bouclé" },
+      { fa: "سنگ طبیعی کف", en: "Honed Natural Stone" },
     ],
     deliverables: [
       { fa: "طراحی داخلی کامل", en: "Interior Architecture" },
@@ -278,29 +280,29 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "facade-niavaran",
+    id: "arch-kordan",
     index: "04",
-    title: { fa: "نمای آجری نیاوران", en: "Niavaran Monolith Facade" },
-    category: "facade",
-    categoryLabel: { fa: "طراحی نما", en: "Facade Design" },
-    location: { fa: "نیاوران، تهران", en: "Niavaran, Tehran" },
-    year: "2023",
-    area: { fa: "۱,۲۴۰ مترمربع", en: "1,240 m²" },
-    status: { fa: "پروژه نمونه • اجرا شده", en: "Sample • Built" },
-    image: "/images/facade-niavaran.jpg",
-    aspect: "portrait",
+    title: { fa: "اقامتگاه حیاط‌دار کردان", en: "Kordan Courtyard Retreat" },
+    category: "architecture",
+    categoryLabel: { fa: "معماری", en: "Architecture" },
+    location: { fa: "کردان، البرز", en: "Kordan, Alborz" },
+    year: "2025",
+    area: { fa: "۷۶۰ مترمربع", en: "760 m²" },
+    status: { fa: "پروژه نمونه • طراحی فاز یک", en: "Sample • Schematic Design" },
+    image: "/images/arch-kordan.jpg",
+    aspect: "standard",
     summary: {
-      fa: "ترکیب مدرن آجر مشبک دست‌ساز ذغالی با احجام سنگ اسلیت تیره و سقف‌های چوبی داخل ایوان‌ها، با نورپردازی خطی ملایم که بافت آجر را در ساعات گرگ‌ومیش برجسته می‌کند.",
-      en: "A contemporary boutique facade layering handmade dark charcoal brick screens with honed black slate volumes, timber-lined loggias, and warm vertical bronze grazing lights.",
+      fa: "احجام سنگی روشن و گرم با الهام از الگوی حیاط مرکزی که پیرامون حوضچه آینه‌ای و باغچه شن‌ریزی‌شده با درختان کاج شکل گرفته‌اند.",
+      en: "Interlocking warm travertine volumes reinterpreting the courtyard typology around a serene raked-gravel garden, mirror pool, and pines.",
     },
     materials: [
-      { fa: "آجر دست‌ساز ذغالی", en: "Charcoal Brick Screen" },
-      { fa: "سنگ اسلیت مشکی", en: "Honed Black Slate" },
-      { fa: "سقف ترمووود", en: "Thermo-Wood Soffits" },
+      { fa: "سنگ تراورتن روشن", en: "Warm Limestone & Travertine" },
+      { fa: "چوب طبیعی نما", en: "Natural Timber Screens" },
+      { fa: "قاب پنجره برنزی", en: "Bronze Clerestory Frames" },
     ],
     deliverables: [
-      { fa: "طراحی پوسته و شبکه‌ها", en: "Brick Screen Geometry" },
-      { fa: "جزئیات اتصال و نور", en: "Fixing & Lighting Specs" },
+      { fa: "طراحی جامع معماری", en: "Comprehensive Architecture" },
+      { fa: "طراحی حیاط مرکزی", en: "Courtyard Spatial Concept" },
     ],
   },
   {
@@ -316,13 +318,13 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/villa-caspian.jpg",
     aspect: "standard",
     summary: {
-      fa: "ویلای ساحلی مدرن در میان درختان سرو با تراس‌های عمیق سایه‌انداز، چوب تیک مقاوم در برابر رطوبت و استخر کشیده آینه‌ای که آسمان غروب خزر را منعکس می‌کند.",
-      en: "A tranquil coastal retreat framed by tall cypress trees, featuring deep cantilevered shading terraces, warm teakwood cladding, and a serene lap pool mirroring golden dusk.",
+      fa: "ویلای ساحلی مدرن در میان درختان سرو با تراس‌های عمیق سایه‌انداز، چوب تیک طبیعی و استخر کشیده‌ای که افق دریا را امتداد می‌دهد.",
+      en: "A tranquil coastal retreat framed by tall cypress trees, featuring cantilevered shading terraces, warm teakwood soffits, and a serene lap pool.",
     },
     materials: [
       { fa: "بتن اکسپوز اقلیمی", en: "Architectural Concrete" },
       { fa: "چوب تیک طبیعی", en: "Natural Teakwood" },
-      { fa: "سنگ اسلیت خاکستری", en: "Dark Coastal Slate" },
+      { fa: "سنگ کف کرم", en: "Warm Travertine Deck" },
     ],
     deliverables: [
       { fa: "طراحی معماری ویلا", en: "Villa Architecture" },
@@ -342,13 +344,13 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/interior-fereshteh.jpg",
     aspect: "portrait",
     summary: {
-      fa: "فضای ناهارخوری و آشپزخانه اوپن با جزیره یکپارچه سنگ مرمر سیاه شیاردار، چراغ آویز برنزی مجسمه‌ای و کابینت‌های تمام‌قد گردوی دودی با نیچ‌های نورپردازی‌شده.",
-      en: "A moody minimalist dining suite centered around a fluted black marble island, sculpted brushed-gold linear pendant, and floor-to-ceiling smoked walnut cabinetry with lit display niches.",
+      fa: "فضای ناهارخوری و آشپزخانه با جزیره سنگ شیاردار، آویز خطی گرم و کابینت‌های تمام‌قد چوب گردو با قفسه‌های نورپردازی‌شده.",
+      en: "An intimate dining suite centered around a fluted marble island, linear brass pendant, and floor-to-ceiling walnut cabinetry with lit niches.",
     },
     materials: [
-      { fa: "مرمر سیاه شیاردار", en: "Fluted Black Marble" },
-      { fa: "چوب گردوی دودی", en: "Smoked Walnut" },
-      { fa: "آویز برنز مات", en: "Brushed Gold Brass" },
+      { fa: "سنگ مرمر شیاردار", en: "Fluted Marble" },
+      { fa: "چوب گردوی طبیعی", en: "Warm Walnut" },
+      { fa: "برنج برس‌خورده", en: "Brushed Brass" },
     ],
     deliverables: [
       { fa: "طراحی آشپزخانه اختصاصی", en: "Bespoke Kitchen Design" },
@@ -356,8 +358,34 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: "arch-darband",
+    id: "facade-niavaran",
     index: "07",
+    title: { fa: "نمای آجری نیاوران", en: "Niavaran Brick Facade" },
+    category: "facade",
+    categoryLabel: { fa: "طراحی نما", en: "Facade Design" },
+    location: { fa: "نیاوران، تهران", en: "Niavaran, Tehran" },
+    year: "2023",
+    area: { fa: "۱,۲۴۰ مترمربع", en: "1,240 m²" },
+    status: { fa: "پروژه نمونه • اجرا شده", en: "Sample • Built" },
+    image: "/images/facade-niavaran.jpg",
+    aspect: "portrait",
+    summary: {
+      fa: "ترکیب آجر مشبک دست‌ساز با احجام سنگی و سقف‌های چوبی گرم داخل ایوان‌ها همراه با نورپردازی خطی ملایم.",
+      en: "A boutique residential facade layering handmade brick screens with stone volumes and warm timber-lined loggias.",
+    },
+    materials: [
+      { fa: "آجر مشبک دست‌ساز", en: "Handmade Brick Screen" },
+      { fa: "سنگ اسلیت طبیعی", en: "Natural Honed Slate" },
+      { fa: "سقف ترمووود", en: "Thermo-Wood Soffits" },
+    ],
+    deliverables: [
+      { fa: "طراحی پوسته و شبکه‌ها", en: "Brick Screen Geometry" },
+      { fa: "جزئیات اتصال و نور", en: "Fixing & Lighting Specs" },
+    ],
+  },
+  {
+    id: "arch-darband",
+    index: "08",
     title: { fa: "گالری و پاویون دربند", en: "Darband Gallery Pavilion" },
     category: "architecture",
     categoryLabel: { fa: "معماری", en: "Architecture" },
@@ -368,113 +396,95 @@ export const PROJECTS: ProjectItem[] = [
     image: "/images/arch-darband.jpg",
     aspect: "landscape",
     summary: {
-      fa: "پاویون فرهنگی و گالری خصوصی که با صفحات بتنی تیره و سقف برنزی معلق بر دامنه‌های صخره‌ای دربند تکیه زده و گرد یک حیاط سنگی کم‌عمق با درخت زیتون شکل گرفته است.",
-      en: "A cantilevered private gallery and cultural pavilion embedded into the rocky foothills of Darband, pairing raw dark concrete planes and a bronze canopy around a reflective stone court.",
+      fa: "پاویون فرهنگی و گالری خصوصی در دامنه‌های سنگی دربند که گرد یک حیاط آرام و حوضچه بازتابنده با تک‌درخت زیتون شکل گرفته است.",
+      en: "A cantilevered private gallery nestled in the foothills of Darband, organized around a quiet reflective court and olive tree.",
     },
     materials: [
-      { fa: "بتن خام تیره", en: "Raw Dark Concrete" },
-      { fa: "سایبان فولاد برنزی", en: "Bronze Steel Canopy" },
-      { fa: "سنگ کف بازتابنده", en: "Black Reflecting Stone" },
+      { fa: "بتن اکسپوز", en: "Board-Formed Concrete" },
+      { fa: "فولاد برنزی", en: "Bronze Steel Framing" },
+      { fa: "سنگ حیاط مرکزی", en: "Natural Courtyard Stone" },
     ],
     deliverables: [
       { fa: "طراحی کانسپت و احجام", en: "Massing & Concept" },
       { fa: "مطالعات نور طبیعی گالری", en: "Gallery Daylight Study" },
     ],
   },
-  {
-    id: "arch-kordan",
-    index: "08",
-    title: { fa: "اقامتگاه حیاط‌دار کردان", en: "Kordan Courtyard Retreat" },
-    category: "architecture",
-    categoryLabel: { fa: "معماری", en: "Architecture" },
-    location: { fa: "کردان، البرز", en: "Kordan, Alborz" },
-    year: "2025",
-    area: { fa: "۷۶۰ مترمربع", en: "760 m²" },
-    status: { fa: "پروژه نمونه • طراحی فاز یک", en: "Sample • Schematic Design" },
-    image: "/images/arch-kordan.jpg",
-    aspect: "standard",
-    summary: {
-      fa: "مجموعه‌ای از احجام درهم‌تنیده سنگی و بتنی با الهام از معماری حیاط مرکزی ایران که پیرامون حوضچه آینه‌ای و باغچه شن‌ریزی‌شده با کاج‌های مجسمه‌ای باز می‌شوند.",
-      en: "Interlocking stone and dark concrete volumes reinterpreting the Persian courtyard typology, opening inward toward a sunken raked-gravel garden, mirror pool, and sculptural pines.",
-    },
-    materials: [
-      { fa: "سنگ محلی فرآوری‌شده", en: "Dressed Local Stone" },
-      { fa: "بتن اکسپوز خاکستری", en: "Architectural Concrete" },
-      { fa: "قاب‌های پنجره برنزی", en: "Bronze Clerestory Frames" },
-    ],
-    deliverables: [
-      { fa: "طراحی جامع معماری", en: "Comprehensive Architecture" },
-      { fa: "بازخوانی الگوی حیاط مرکزی", en: "Courtyard Spatial Concept" },
-    ],
-  },
 ];
 
 export const UI_COPY = {
   nav: {
-    about: { fa: "درباره من", en: "About" },
+    home: { fa: "خانه", en: "Home" },
+    about: { fa: "درباره", en: "About" },
+    works: { fa: "پروژه‌ها", en: "Projects" },
     expertise: { fa: "تخصص‌ها", en: "Expertise" },
-    works: { fa: "پروژه‌ها", en: "Works" },
     contact: { fa: "تماس", en: "Contact" },
+    cta: { fa: "شروع پروژه", en: "Start a Project" },
   },
   hero: {
-    ctaPrimary: { fa: "مشاهده پروژه‌ها", en: "Explore Selected Works" },
-    ctaSecondary: { fa: "شروع همکاری", en: "Start a Project" },
-    scroll: { fa: "اسکرول کنید", en: "Scroll to explore" },
-    featuredLabel: { fa: "اثر منتخب • ویلای لواسان", en: "Featured • Lavasan Ridge Villa" },
+    ctaPrimary: { fa: "مشاهده پروژه‌ها", en: "Explore Our Work" },
+    ctaSecondary: { fa: "ارتباط با من", en: "Get In Touch" },
   },
   sections: {
-    aboutTag: { fa: "۰۱ / بیوگرافی و رویکرد", en: "01 / Biography & Ethos" },
-    expertiseTag: { fa: "۰۲ / حوزه‌های تخصصی", en: "02 / Areas of Expertise" },
-    expertiseTitle: { fa: "خدمات تخصصی معماری و طراحی", en: "Architectural & Spatial Disciplines" },
-    worksTag: { fa: "۰۳ / گزیده آثار", en: "03 / Selected Works" },
-    worksTitle: { fa: "مجموعه پروژه‌های معماری", en: "Curated Portfolio" },
+    statsTag: { fa: "استودیو در یک نگاه", en: "Studio in Numbers" },
+    aboutTag: { fa: "درباره استودیو", en: "About Studio" },
+    expertiseTag: { fa: "حوزه‌های تخصصی", en: "Our Expertise" },
+    expertiseTitle: {
+      fa: "طراحی دقیق و متفکرانه برای هر مقیاس فضایی.",
+      en: "Thoughtful Design for Every Architectural Scale.",
+    },
+    expertiseSubtitle: {
+      fa: "مجموعه‌ای یکپارچه از خدمات معماری، طراحی نما، طراحی داخلی و ویلا برای خلق فضاهایی اصیل و ماندگار.",
+      en: "A cohesive range of architectural, facade, interior, and villa design services tailored to create enduring environments.",
+    },
+    worksTag: { fa: "گزیده آثار", en: "Selected Work" },
+    worksTitle: {
+      fa: "فضاهایی که روایتگر داستان خود هستند.",
+      en: "Spaces That Tell Their Own Stories.",
+    },
     worksSubtitle: {
-      fa: "برای مشاهده جزئیات، مشخصات فنی و مصالح هر پروژه روی تصویر کلیک کنید.",
-      en: "Select any project to inspect high-resolution renders, specifications, and materials.",
+      fa: "برای مشاهده تصویر بزرگ‌تر، مشخصات فنی و مصالح هر پروژه، روی کارت آن کلیک کنید.",
+      en: "Explore selected sample works — click any project card to inspect full-screen renders and specifications.",
     },
-    sampleNotice: {
-      fa: "پروژه‌ها و تصاویر فعلی نمونه هستند — می‌توانید به‌راحتی از پوشه public/images و فایل src/data/portfolio.ts آن‌ها را جایگزین کنید.",
-      en: "Currently displaying sample projects & renders — easily replaceable via public/images/ and src/data/portfolio.ts.",
+    contactTag: { fa: "همکاری و مشاوره", en: "Start a Conversation" },
+    contactTitle: {
+      fa: "بیایید فضایی ماندگار و متمایز خلق کنیم.",
+      en: "Let’s Create Something Extraordinary.",
     },
-    contactTag: { fa: "۰۴ / ارتباط و مشاوره", en: "04 / Inquiry & Contact" },
-    contactTitle: { fa: "درباره پروژه بعدی خود صحبت کنیم", en: "Let’s shape your next architectural space" },
     contactSubtitle: {
-      fa: "برای مشاوره طراحی ویلا، نما، معماری داخلی یا همکاری حرفه‌ای از طریق راه‌های مستقیم یا فرم مقابل در ارتباط باشید.",
-      en: "Reach out directly or send a brief regarding villa design, facade envelopes, interior architecture, or collaboration.",
+      fa: "پروژه‌ای در ذهن دارید؟ خوشحال می‌شوم درباره ایده‌ها، نیازها و مسیر طراحی پروژه شما گفتگو کنیم.",
+      en: "Have a villa, facade, or interior space in mind? Reach out directly or send your project brief below.",
     },
   },
   filters: {
     all: { fa: "همه آثار", en: "All" },
-    architecture: { fa: "معماری", en: "Architecture" },
     villa: { fa: "ویلا", en: "Villa" },
     facade: { fa: "طراحی نما", en: "Facade" },
     interior: { fa: "طراحی داخلی", en: "Interior" },
+    architecture: { fa: "معماری", en: "Architecture" },
   } as Record<"all" | ProjectCategory, LocalizedText>,
   lightbox: {
-    inspect: { fa: "مشاهده جزئیات", en: "Inspect Project" },
+    inspect: { fa: "مشاهده پروژه", en: "View Project" },
     close: { fa: "بستن", en: "Close" },
-    prev: { fa: "پروژه قبلی", en: "Previous" },
-    next: { fa: "پروژه بعدی", en: "Next" },
+    prev: { fa: "قبلی", en: "Previous" },
+    next: { fa: "بعدی", en: "Next" },
     location: { fa: "موقعیت", en: "Location" },
     year: { fa: "سال", en: "Year" },
-    area: { fa: "زیربنا / مساحت", en: "Area" },
+    area: { fa: "متراژ", en: "Area" },
     status: { fa: "وضعیت", en: "Status" },
-    materials: { fa: "پالت مصالح", en: "Material Palette" },
-    deliverables: { fa: "شرح خدمات", en: "Scope of Work" },
-    inquireCta: { fa: "درخواست مشاوره برای پروژه مشابه", en: "Inquire about a similar project" },
+    materials: { fa: "پالت مصالح", en: "Materials" },
+    deliverables: { fa: "شرح خدمات", en: "Scope" },
+    inquireCta: { fa: "ثبت درخواست برای پروژه مشابه", en: "Inquire About a Similar Project" },
   },
   contact: {
     emailLabel: { fa: "ایمیل", en: "Email" },
-    whatsappLabel: { fa: "تلفن / واتساپ", en: "Phone / WhatsApp" },
+    whatsappLabel: { fa: "تلفن و واتساپ", en: "Phone & WhatsApp" },
     linkedinLabel: { fa: "لینکدین", en: "LinkedIn" },
-    instagramLabel: { fa: "اینستاگرام", en: "Instagram" },
-    instagramPending: { fa: "قابل تکمیل در تنظیمات", en: "Ready to connect" },
-    cityLabel: { fa: "موقعیت", en: "Location" },
+    cityLabel: { fa: "موقعیت", en: "Studio Location" },
     copied: { fa: "کپی شد", en: "Copied" },
     copyEmail: { fa: "کپی ایمیل", en: "Copy email" },
     form: {
       name: { fa: "نام و نام خانوادگی", en: "Full Name" },
-      namePlaceholder: { fa: "مثلاً: آرش کاظمی", en: "e.g., Daniel Miller" },
+      namePlaceholder: { fa: "نام شما", en: "Your name" },
       email: { fa: "ایمیل یا شماره تماس", en: "Email or Phone" },
       emailPlaceholder: { fa: "name@example.com", en: "name@example.com" },
       projectType: { fa: "نوع پروژه", en: "Project Type" },
@@ -483,32 +493,38 @@ export const UI_COPY = {
         { value: "facade", label: { fa: "طراحی نما", en: "Facade Design" } },
         { value: "interior", label: { fa: "طراحی داخلی", en: "Interior Design" } },
         { value: "architecture", label: { fa: "معماری جامع", en: "Full Architecture" } },
-        { value: "other", label: { fa: "سایر / همکاری", en: "Other / Collaboration" } },
+        { value: "other", label: { fa: "سایر / مشاوره", en: "Other / Consultation" } },
       ],
-      message: { fa: "توضیحات پروژه", en: "Project Brief" },
+      message: { fa: "توضیحات پروژه", en: "Project Details" },
       messagePlaceholder: {
-        fa: "موقعیت، متراژ تقریبی و زمان‌بندی مدنظرتان را بنویسید...",
-        en: "Share location, approximate area, scope, and timeline...",
+        fa: "موقعیت، متراژ تقریبی و نیازهای پروژه خود را بنویسید...",
+        en: "Tell us about your site, approximate area, and vision...",
       },
       submit: { fa: "ارسال پیام", en: "Send Inquiry" },
       sending: { fa: "در حال ارسال...", en: "Sending..." },
-      successTitle: { fa: "پیام شما ثبت شد", en: "Message received" },
+      successTitle: { fa: "پیام شما ثبت شد", en: "Thank you for reaching out" },
       successBody: {
-        fa: "ممنون از پیام شما. به‌زودی با شما تماس خواهیم گرفت.",
-        en: "Thank you for reaching out. We will respond shortly.",
+        fa: "پیام شما دریافت شد و به‌زودی با شما در تماس خواهیم بود.",
+        en: "We received your inquiry and will get back to you shortly.",
       },
       demoNotice: {
-        fa: "فرم در حالت پیش‌نمایش آماده است. برای فعال‌سازی ارسال واقعی، لینک Formspree یا کلید Web3Forms را در src/data/portfolio.ts قرار دهید.",
-        en: "Form is in preview mode. Add your Formspree endpoint or Web3Forms key in src/data/portfolio.ts to enable live delivery.",
+        fa: "فرم در حالت پیش‌نمایش است. برای دریافت ایمیل واقعی، آدرس Formspree یا کلید Web3Forms را در src/data/portfolio.ts قرار دهید.",
+        en: "Preview mode active. Add your Formspree URL or Web3Forms key in src/data/portfolio.ts for live email delivery.",
       },
       error: {
         fa: "خطایی در ارسال رخ داد. لطفاً از طریق ایمیل یا واتساپ پیام دهید.",
-        en: "Submission failed. Please reach out directly via email or WhatsApp.",
+        en: "Something went wrong. Please contact us directly via email or WhatsApp.",
       },
       reset: { fa: "ارسال پیام جدید", en: "Send another message" },
     },
   },
   footer: {
+    tagline: {
+      fa: "طراحی فضاهایی ماندگار با پیوند معماری، اصالت مصالح و آرامش.",
+      en: "Thoughtful architecture, timeless facades, and serene living spaces.",
+    },
+    exploreTitle: { fa: "دسترسی سریع", en: "Explore" },
+    contactTitle: { fa: "ارتباط مستقیم", en: "Contact" },
     rights: {
       fa: "تمامی حقوق محفوظ است.",
       en: "All rights reserved.",

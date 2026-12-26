@@ -1,41 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --bg-obsidian: #0a0a0c;
-  --bg-charcoal: #111114;
-  --bg-surface: #1a1a1f;
-  --border-subtle: rgba(245, 245, 247, 0.08);
-  --border-gold: rgba(200, 169, 126, 0.28);
-  --text-ivory: #f5f5f7;
-  --text-muted: #a8a8b3;
-  --accent-bronze: #c8a97e;
-  --accent-bronze-light: #d8be96;
+  --bg-canvas: #ffffff;
+  --bg-sand: #f5f1eb;
+  --bg-oat: #ece5da;
+  --border-stone: #e4ddd2;
+  --text-espresso: #1f1d1a;
+  --text-taupe: #7a736a;
+  --accent-terracotta: #c27a4e;
+  --accent-terracotta-dark: #a9653c;
+  --dark-umbrage: #14120f;
 }
 
 @theme inline {
-  --color-obsidian: #0a0a0c;
-  --color-charcoal: #111114;
-  --color-surface: #1a1a1f;
-  --color-ivory: #f5f5f7;
-  --color-muted: #a8a8b3;
-  --color-bronze: #c8a97e;
-  --color-bronze-light: #d8be96;
+  --color-canvas: #ffffff;
+  --color-sand: #f5f1eb;
+  --color-oat: #ece5da;
+  --color-stone: #e4ddd2;
+  --color-espresso: #1f1d1a;
+  --color-taupe: #7a736a;
+  --color-terracotta: #c27a4e;
+  --color-terracotta-dark: #a9653c;
+  --color-umbrage: #14120f;
 
   --font-fa: var(--font-vazirmatn), system-ui, sans-serif;
   --font-sans-en: var(--font-plus-jakarta), system-ui, sans-serif;
-  --font-display-en: var(--font-cormorant), Georgia, serif;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-obsidian);
-  color: var(--text-ivory);
-  color-scheme: dark;
+  background-color: var(--bg-canvas);
+  color: var(--text-espresso);
+  color-scheme: light;
 }
 
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-ivory);
+  background-color: var(--bg-canvas);
+  color: var(--text-espresso);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -49,33 +50,25 @@ body {
   font-family: var(--font-plus-jakarta), system-ui, sans-serif;
 }
 
-.font-display {
-  font-family: var(--font-cormorant), Georgia, serif;
-}
-
-[lang="fa"] .font-display {
-  font-family: var(--font-vazirmatn), system-ui, sans-serif;
-}
-
 ::selection {
-  background-color: rgba(200, 169, 126, 0.28);
-  color: #f5f5f7;
+  background-color: rgba(194, 122, 78, 0.22);
+  color: #1f1d1a;
 }
 
-/* Refined architectural scrollbar */
+/* Warm Struxora-style scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0c;
+  background: #f5f1eb;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #25252b;
+  background: #d9cdbb;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c8a97e;
+  background: #c27a4e;
 }

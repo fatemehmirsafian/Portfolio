@@ -24,7 +24,7 @@ export function PortfolioClient() {
       <div
         lang={lang}
         dir={lang === "fa" ? "rtl" : "ltr"}
-        className="relative min-h-screen bg-obsidian text-ivory"
+        className="relative min-h-screen bg-canvas text-espresso"
       >
         <BlueprintBackground />
         <Navbar lang={lang} onToggleLang={setLang} />

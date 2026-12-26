@@ -26,7 +26,7 @@ Recommended aspect ratios:
 All bilingual text (`fa` / `en`), contact details, and project specifications live in a single file:
 
 - `src/data/portfolio.ts`
-  - `PROFILE`: Name, tagline, biography, stats, hero image, email, phone/WhatsApp, LinkedIn, Instagram (`instagramHref`), and city.
+  - `PROFILE`: Name, tagline, biography, stats, hero image, email, phone/WhatsApp, LinkedIn, and city.
   - `EXPERTISE`: The four architectural discipline cards.
   - `PROJECTS`: Portfolio gallery items, materials, scope, and Lightbox specs.
   - `SITE_CONFIG`: Add your **Formspree** endpoint (`formspreeEndpoint`) or **Web3Forms** key (`web3formsAccessKey`) to activate live email delivery from the contact form.

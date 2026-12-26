@@ -11,8 +11,16 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  Send,
 } from "lucide-react";
+import { Language, PROFILE, SITE_CONFIG, UI_COPY } from "@/data/portfolio";
+
+interface ContactFooterProps {
+  lang: Language;
+}
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+type FormStatus = "idle" | "submitting" | "success" | "demo" | "error";
 
 function LinkedinIcon({ className }: { className?: string }) {
   return (
@@ -32,34 +40,6 @@ function LinkedinIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-import { Language, PROFILE, SITE_CONFIG, UI_COPY } from "@/data/portfolio";
-
-interface ContactFooterProps {
-  lang: Language;
-}
-
-const EASE = [0.22, 1, 0.36, 1] as const;
-
-type FormStatus = "idle" | "submitting" | "success" | "demo" | "error";
 
 export function ContactFooter({ lang }: ContactFooterProps) {
   const [copied, setCopied] = useState(false);
@@ -82,7 +62,6 @@ export function ContactFooter({ lang }: ContactFooterProps) {
     const form = event.currentTarget;
     const formData = new FormData(form);
 
-    // Honeypot check
     if (String(formData.get("_botcheck") || "").trim() !== "") return;
 
     setStatus("submitting");
@@ -112,8 +91,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
         return;
       }
 
-      // Preview mode when no external endpoint key is configured yet
-      await new Promise((resolve) => window.setTimeout(resolve, 450));
+      await new Promise((resolve) => window.setTimeout(resolve, 400));
       setStatus("demo");
       form.reset();
     } catch {
@@ -121,65 +99,60 @@ export function ContactFooter({ lang }: ContactFooterProps) {
     }
   };
 
-  const hasInstagram = Boolean(PROFILE.contact.instagramHref);
-
   return (
-    <div className="relative z-10 px-5 sm:px-8 lg:px-12">
+    <div className="relative z-10 px-3 pb-6 sm:px-6 lg:px-8">
+      {/* Struxora Rounded Warm Dark Contact & Final CTA Block */}
       <section
         id="contact"
-        className="mx-auto max-w-7xl scroll-mt-24 border-t border-white/8 py-24 lg:py-32"
+        className="mx-auto max-w-[1240px] scroll-mt-20 overflow-hidden rounded-[28px] bg-espresso px-6 py-14 text-canvas sm:px-10 sm:py-16 lg:px-14 lg:py-20"
       >
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          {/* Contact Information Column */}
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Direct Contact Channels (Email, WhatsApp/Phone, LinkedIn) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.75, ease: EASE }}
+            transition={{ duration: 0.7, ease: EASE }}
             className="lg:col-span-5"
           >
-            <div className="flex items-center gap-3">
-              <span className="h-px w-8 bg-bronze" aria-hidden="true" />
-              <span
-                className={`text-xs text-bronze ${
-                  isEn ? "uppercase tracking-[0.22em]" : "font-medium"
-                }`}
-              >
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3.5 py-1.5">
+              <span className="h-2 w-2 rounded-full bg-terracotta" />
+              <span className="text-xs font-medium text-white/90">
                 {UI_COPY.sections.contactTag[lang]}
               </span>
             </div>
 
             <h2
-              className={`mt-5 text-ivory ${
+              className={`mt-5 font-medium text-white ${
                 isEn
-                  ? "font-display text-4xl font-medium leading-[1.08] sm:text-5xl"
-                  : "text-3xl font-semibold leading-[1.35] sm:text-4xl"
+                  ? "text-3xl leading-[1.15] tracking-[-0.025em] sm:text-4xl"
+                  : "text-2xl leading-[1.4] sm:text-3xl"
               }`}
             >
               {UI_COPY.sections.contactTitle[lang]}
             </h2>
 
-            <p className="mt-4 max-w-md text-sm leading-8 text-muted">
+            <p className="mt-4 text-sm leading-7 text-white/70">
               {UI_COPY.sections.contactSubtitle[lang]}
             </p>
 
-            {/* Direct Contact Cards */}
-            <div className="mt-10 space-y-3">
-              {/* Email with click-to-copy */}
-              <div className="flex items-center justify-between gap-3 border border-white/10 bg-surface/65 p-4 backdrop-blur-md transition-colors hover:border-bronze/45">
+            {/* Contact Pills */}
+            <div className="mt-8 space-y-3">
+              {/* Email */}
+              <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/6 p-4 transition-colors hover:border-white/25">
                 <a
                   href={`mailto:${PROFILE.contact.email}`}
                   className="flex min-w-0 items-center gap-3.5"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-bronze/30 bg-charcoal text-bronze">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-terracotta">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[11px] text-muted">
+                    <p className="text-[11px] text-white/60">
                       {UI_COPY.contact.emailLabel[lang]}
                     </p>
                     <p
-                      className="truncate text-sm font-medium text-ivory"
+                      className="truncate text-sm font-medium text-white"
                       dir="ltr"
                     >
                       {PROFILE.contact.email}
@@ -190,14 +163,12 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                   type="button"
                   onClick={handleCopyEmail}
                   aria-label={UI_COPY.contact.copyEmail[lang]}
-                  className="flex h-9 shrink-0 items-center gap-1.5 border border-white/10 bg-charcoal px-2.5 text-[11px] text-muted transition-colors hover:border-bronze/50 hover:text-bronze"
+                  className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-white/15 bg-white/8 px-3 text-[11px] text-white/80 transition-colors hover:bg-white/15"
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-bronze" />
-                      <span className="text-bronze">
-                        {UI_COPY.contact.copied[lang]}
-                      </span>
+                      <Check className="h-3.5 w-3.5 text-terracotta" />
+                      <span>{UI_COPY.contact.copied[lang]}</span>
                     </>
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
@@ -205,30 +176,27 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                 </button>
               </div>
 
-              {/* WhatsApp / Phone */}
+              {/* Phone / WhatsApp */}
               <a
                 href={PROFILE.contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-white/10 bg-surface/65 p-4 backdrop-blur-md transition-colors hover:border-bronze/45"
+                className="group flex items-center justify-between rounded-2xl border border-white/12 bg-white/6 p-4 transition-colors hover:border-white/25"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-bronze/30 bg-charcoal text-bronze">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-terracotta">
                     <MessageCircle className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-[11px] text-white/60">
                       {UI_COPY.contact.whatsappLabel[lang]}
                     </p>
-                    <p
-                      className="text-sm font-medium text-ivory"
-                      dir="ltr"
-                    >
+                    <p className="text-sm font-medium text-white" dir="ltr">
                       {PROFILE.contact.phoneDisplay}
                     </p>
                   </div>
                 </div>
-                <CornerIcon className="h-4 w-4 text-muted transition-colors group-hover:text-bronze" />
+                <CornerIcon className="h-4 w-4 text-white/50 transition-colors group-hover:text-terracotta" />
               </a>
 
               {/* LinkedIn */}
@@ -236,71 +204,30 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                 href={PROFILE.contact.linkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-white/10 bg-surface/65 p-4 backdrop-blur-md transition-colors hover:border-bronze/45"
+                className="group flex items-center justify-between rounded-2xl border border-white/12 bg-white/6 p-4 transition-colors hover:border-white/25"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-bronze/30 bg-charcoal text-bronze">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-terracotta">
                     <LinkedinIcon className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-[11px] text-white/60">
                       {UI_COPY.contact.linkedinLabel[lang]}
                     </p>
-                    <p className="text-sm font-medium text-ivory" dir="ltr">
+                    <p className="text-sm font-medium text-white" dir="ltr">
                       in/fatemeh-mirsafian
                     </p>
                   </div>
                 </div>
-                <CornerIcon className="h-4 w-4 text-muted transition-colors group-hover:text-bronze" />
+                <CornerIcon className="h-4 w-4 text-white/50 transition-colors group-hover:text-terracotta" />
               </a>
 
-              {/* Instagram */}
-              {hasInstagram ? (
-                <a
-                  href={PROFILE.contact.instagramHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between border border-white/10 bg-surface/65 p-4 backdrop-blur-md transition-colors hover:border-bronze/45"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-bronze/30 bg-charcoal text-bronze">
-                      <InstagramIcon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="text-[11px] text-muted">
-                        {UI_COPY.contact.instagramLabel[lang]}
-                      </p>
-                      <p className="text-sm font-medium text-ivory" dir="ltr">
-                        {PROFILE.contact.instagramHandle}
-                      </p>
-                    </div>
-                  </div>
-                  <CornerIcon className="h-4 w-4 text-muted transition-colors group-hover:text-bronze" />
-                </a>
-              ) : (
-                <div className="flex items-center justify-between border border-dashed border-white/12 bg-surface/35 p-4">
-                  <div className="flex items-center gap-3.5">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/12 bg-charcoal text-muted">
-                      <InstagramIcon className="h-4 w-4" />
-                    </span>
-                    <div>
-                      <p className="text-[11px] text-muted">
-                        {UI_COPY.contact.instagramLabel[lang]}
-                      </p>
-                      <p className="text-xs text-muted/80">
-                        {UI_COPY.contact.instagramPending[lang]}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
               {/* City */}
-              <div className="flex items-center gap-3.5 px-1 pt-2 text-xs text-muted">
-                <MapPin className="h-4 w-4 text-bronze" />
+              <div className="flex items-center gap-2.5 px-1 pt-2 text-xs text-white/65">
+                <MapPin className="h-4 w-4 text-terracotta" />
                 <span>
                   {UI_COPY.contact.cityLabel[lang]}:{" "}
-                  <strong className="font-medium text-ivory/85">
+                  <strong className="font-medium text-white/90">
                     {PROFILE.contact.city[lang]}
                   </strong>
                 </span>
@@ -308,56 +235,41 @@ export function ContactFooter({ lang }: ContactFooterProps) {
             </div>
           </motion.div>
 
-          {/* Inquiry Form Column */}
+          {/* Right Column: Warm Clean White/Sand Inquiry Form Card */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: "some" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
+            transition={{ duration: 0.75, delay: 0.1, ease: EASE }}
             className="lg:col-span-7"
           >
-            <div className="relative border border-white/12 bg-surface/70 p-6 backdrop-blur-md sm:p-9">
-              {/* Hairline corner drafting marks */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute start-0 top-0 h-5 w-5 border-s border-t border-bronze/70"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 end-0 h-5 w-5 border-b border-e border-bronze/70"
-              />
-
+            <div className="rounded-[24px] bg-sand p-6 text-espresso sm:p-8">
               {status === "success" || status === "demo" ? (
-                <div className="flex min-h-[360px] flex-col items-center justify-center text-center">
-                  <span className="flex h-14 w-14 items-center justify-center border border-bronze/50 bg-bronze/10 text-bronze">
+                <div className="flex min-h-[340px] flex-col items-center justify-center text-center">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-terracotta/15 text-terracotta">
                     <Check className="h-6 w-6" />
                   </span>
-                  <h3
-                    className={`mt-6 text-ivory ${
-                      isEn ? "font-display text-3xl" : "text-2xl font-semibold"
-                    }`}
-                  >
+                  <h3 className="mt-5 text-xl font-semibold text-espresso">
                     {UI_COPY.contact.form.successTitle[lang]}
                   </h3>
-                  <p className="mt-3 max-w-md text-sm leading-7 text-muted">
+                  <p className="mt-2 max-w-md text-sm leading-7 text-taupe">
                     {UI_COPY.contact.form.successBody[lang]}
                   </p>
                   {status === "demo" && (
-                    <p className="mt-4 max-w-md border border-bronze/25 bg-charcoal/80 p-3.5 text-xs leading-6 text-bronze-light/90">
+                    <p className="mt-4 max-w-md rounded-2xl border border-stone bg-canvas p-3.5 text-xs leading-6 text-taupe">
                       {UI_COPY.contact.form.demoNotice[lang]}
                     </p>
                   )}
                   <button
                     type="button"
                     onClick={() => setStatus("idle")}
-                    className="mt-8 border border-white/18 px-6 py-2.5 text-xs text-ivory transition-colors hover:border-bronze hover:text-bronze"
+                    className="mt-6 rounded-full bg-espresso px-6 py-2.5 text-xs font-medium text-canvas transition-colors hover:bg-umbrage"
                   >
                     {UI_COPY.contact.form.reset[lang]}
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* Anti-spam honeypot */}
+                <form onSubmit={handleSubmit} className="space-y-4">
                   <input
                     type="text"
                     name="_botcheck"
@@ -366,11 +278,11 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                     className="hidden"
                   />
 
-                  <div className="grid gap-6 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <div>
                       <label
                         htmlFor="contact-name"
-                        className="mb-2 block text-xs text-ivory/85"
+                        className="mb-1.5 block text-xs font-medium text-espresso"
                       >
                         {UI_COPY.contact.form.name[lang]}
                       </label>
@@ -381,14 +293,14 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                         required
                         autoComplete="name"
                         placeholder={UI_COPY.contact.form.namePlaceholder[lang]}
-                        className="w-full border border-white/12 bg-charcoal/80 px-4 py-3 text-sm text-ivory placeholder:text-muted/50 focus:border-bronze focus:outline-none"
+                        className="w-full rounded-xl border border-stone bg-canvas px-4 py-3 text-sm text-espresso placeholder:text-taupe/60 focus:border-terracotta focus:outline-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor="contact-email"
-                        className="mb-2 block text-xs text-ivory/85"
+                        className="mb-1.5 block text-xs font-medium text-espresso"
                       >
                         {UI_COPY.contact.form.email[lang]}
                       </label>
@@ -400,7 +312,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                         autoComplete="email"
                         dir="ltr"
                         placeholder={UI_COPY.contact.form.emailPlaceholder[lang]}
-                        className={`w-full border border-white/12 bg-charcoal/80 px-4 py-3 text-sm text-ivory placeholder:text-muted/50 focus:border-bronze focus:outline-none ${
+                        className={`w-full rounded-xl border border-stone bg-canvas px-4 py-3 text-sm text-espresso placeholder:text-taupe/60 focus:border-terracotta focus:outline-none ${
                           isEn ? "text-left" : "text-right"
                         }`}
                       />
@@ -410,7 +322,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="mb-2 block text-xs text-ivory/85"
+                      className="mb-1.5 block text-xs font-medium text-espresso"
                     >
                       {UI_COPY.contact.form.projectType[lang]}
                     </label>
@@ -418,14 +330,10 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                       id="contact-type"
                       name="projectType"
                       defaultValue="villa"
-                      className="w-full border border-white/12 bg-charcoal/80 px-4 py-3 text-sm text-ivory focus:border-bronze focus:outline-none"
+                      className="w-full rounded-xl border border-stone bg-canvas px-4 py-3 text-sm text-espresso focus:border-terracotta focus:outline-none"
                     >
                       {UI_COPY.contact.form.projectTypeOptions.map((opt) => (
-                        <option
-                          key={opt.value}
-                          value={opt.value}
-                          className="bg-charcoal text-ivory"
-                        >
+                        <option key={opt.value} value={opt.value}>
                           {opt.label[lang]}
                         </option>
                       ))}
@@ -435,31 +343,31 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                   <div>
                     <label
                       htmlFor="contact-message"
-                      className="mb-2 block text-xs text-ivory/85"
+                      className="mb-1.5 block text-xs font-medium text-espresso"
                     >
                       {UI_COPY.contact.form.message[lang]}
                     </label>
                     <textarea
                       id="contact-message"
                       name="message"
-                      rows={5}
+                      rows={4}
                       required
                       placeholder={UI_COPY.contact.form.messagePlaceholder[lang]}
-                      className="w-full resize-none border border-white/12 bg-charcoal/80 px-4 py-3 text-sm leading-7 text-ivory placeholder:text-muted/50 focus:border-bronze focus:outline-none"
+                      className="w-full resize-none rounded-xl border border-stone bg-canvas px-4 py-3 text-sm leading-7 text-espresso placeholder:text-taupe/60 focus:border-terracotta focus:outline-none"
                     />
                   </div>
 
                   {status === "error" && (
                     <p
                       role="alert"
-                      className="border border-red-400/30 bg-red-950/30 px-4 py-2.5 text-xs text-red-200"
+                      className="rounded-xl border border-red-300 bg-red-50 px-4 py-2.5 text-xs text-red-800"
                     >
                       {UI_COPY.contact.form.error[lang]}
                     </p>
                   )}
 
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-[11px] leading-5 text-muted/75">
+                  <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+                    <p className="text-[11px] text-taupe">
                       {!SITE_CONFIG.formspreeEndpoint &&
                         !SITE_CONFIG.web3formsAccessKey &&
                         (isEn
@@ -470,14 +378,14 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                     <button
                       type="submit"
                       disabled={status === "submitting"}
-                      className="inline-flex items-center justify-center gap-2.5 bg-bronze px-8 py-3.5 text-sm font-medium text-obsidian transition-colors hover:bg-bronze-light disabled:opacity-60"
+                      className="group inline-flex items-center justify-center gap-2.5 rounded-full bg-espresso px-7 py-3.5 text-sm font-medium text-canvas transition-colors hover:bg-umbrage disabled:opacity-60"
                     >
-                      <Send className="h-4 w-4" />
                       <span>
                         {status === "submitting"
                           ? UI_COPY.contact.form.sending[lang]
                           : UI_COPY.contact.form.submit[lang]}
                       </span>
+                      <span className="h-2 w-2 rounded-full bg-terracotta transition-transform group-hover:scale-125" />
                     </button>
                   </div>
                 </form>
@@ -487,58 +395,73 @@ export function ContactFooter({ lang }: ContactFooterProps) {
         </div>
       </section>
 
-      {/* Minimal Architectural Footer */}
-      <footer className="mx-auto max-w-7xl border-t border-white/10 py-10">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center border border-bronze/45 bg-surface/60 text-[11px] font-semibold text-bronze">
-              {PROFILE.monogram}
-            </span>
-            <div>
-              <p className="text-sm text-ivory">{PROFILE.name[lang]}</p>
-              <p className="text-[11px] text-muted">
-                © 2026 {PROFILE.name.en}. {UI_COPY.footer.rights[lang]}
-              </p>
+      {/* Struxora Warm Editorial Footer */}
+      <footer className="mx-auto mt-10 max-w-[1240px] px-2 pb-6 pt-6">
+        <div className="flex flex-col justify-between gap-8 border-b border-stone pb-8 md:flex-row md:items-center">
+          <div>
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-espresso text-[10px] font-semibold text-canvas">
+                {PROFILE.monogram}
+              </span>
+              <span className="text-[15px] font-medium text-espresso">
+                {PROFILE.name[lang]}
+              </span>
             </div>
+            <p className="mt-2 max-w-md text-xs leading-6 text-taupe">
+              {UI_COPY.footer.tagline[lang]}
+            </p>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6 text-xs text-taupe">
+            <a href="#about" className="transition-colors hover:text-espresso">
+              {UI_COPY.nav.about[lang]}
+            </a>
+            <a href="#works" className="transition-colors hover:text-espresso">
+              {UI_COPY.nav.works[lang]}
+            </a>
+            <a
+              href="#expertise"
+              className="transition-colors hover:text-espresso"
+            >
+              {UI_COPY.nav.expertise[lang]}
+            </a>
             <a
               href={`mailto:${PROFILE.contact.email}`}
-              aria-label="Email"
-              className="text-muted transition-colors hover:text-bronze"
+              className="transition-colors hover:text-espresso"
             >
-              <Mail className="h-4 w-4" />
+              {UI_COPY.contact.emailLabel[lang]}
             </a>
             <a
               href={PROFILE.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="text-muted transition-colors hover:text-bronze"
+              className="transition-colors hover:text-espresso"
             >
-              <MessageCircle className="h-4 w-4" />
+              {UI_COPY.contact.whatsappLabel[lang]}
             </a>
             <a
               href={PROFILE.contact.linkedinHref}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="text-muted transition-colors hover:text-bronze"
+              className="transition-colors hover:text-espresso"
             >
-              <LinkedinIcon className="h-4 w-4" />
-            </a>
-
-            <span className="h-4 w-px bg-white/12" aria-hidden="true" />
-
-            <a
-              href="#top"
-              className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-bronze"
-            >
-              <span>{UI_COPY.footer.backToTop[lang]}</span>
-              <ArrowUp className="h-3.5 w-3.5" />
+              {UI_COPY.contact.linkedinLabel[lang]}
             </a>
           </div>
+        </div>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 text-xs text-taupe sm:flex-row sm:items-center">
+          <p>
+            © 2026 {PROFILE.name[lang]}. {UI_COPY.footer.rights[lang]}
+          </p>
+
+          <a
+            href="#top"
+            className="inline-flex items-center gap-1.5 font-medium text-espresso transition-colors hover:text-terracotta"
+          >
+            <span>{UI_COPY.footer.backToTop[lang]}</span>
+            <ArrowUp className="h-3.5 w-3.5" />
+          </a>
         </div>
       </footer>
     </div>

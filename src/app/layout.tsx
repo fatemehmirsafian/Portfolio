@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
+import { Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -13,14 +13,6 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
   variable: "--font-plus-jakarta",
-  display: "swap",
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -58,10 +50,10 @@ export default function RootLayout({
     <html
       lang="fa"
       dir="rtl"
-      className={`${vazirmatn.variable} ${plusJakartaSans.variable} ${cormorantGaramond.variable}`}
+      className={`${vazirmatn.variable} ${plusJakartaSans.variable}`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-obsidian text-ivory antialiased">
+      <body className="min-h-screen bg-canvas text-espresso antialiased">
         {children}
       </body>
     </html>
