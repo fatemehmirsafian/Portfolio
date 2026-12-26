@@ -8,13 +8,49 @@ import {
   ArrowUpRight,
   Check,
   Copy,
-  Instagram,
-  Linkedin,
   Mail,
   MapPin,
   MessageCircle,
   Send,
 } from "lucide-react";
+
+function LinkedinIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect width="4" height="12" x="2" y="9" />
+      <circle cx="4" cy="4" r="2" />
+    </svg>
+  );
+}
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+    </svg>
+  );
+}
 import { Language, PROFILE, SITE_CONFIG, UI_COPY } from "@/data/portfolio";
 
 interface ContactFooterProps {
@@ -204,7 +240,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
               >
                 <div className="flex items-center gap-3.5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-bronze/30 bg-charcoal text-bronze">
-                    <Linkedin className="h-4 w-4" />
+                    <LinkedinIcon className="h-4 w-4" />
                   </span>
                   <div>
                     <p className="text-[11px] text-muted">
@@ -228,7 +264,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                 >
                   <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-bronze/30 bg-charcoal text-bronze">
-                      <Instagram className="h-4 w-4" />
+                      <InstagramIcon className="h-4 w-4" />
                     </span>
                     <div>
                       <p className="text-[11px] text-muted">
@@ -245,7 +281,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
                 <div className="flex items-center justify-between border border-dashed border-white/12 bg-surface/35 p-4">
                   <div className="flex items-center gap-3.5">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-white/12 bg-charcoal text-muted">
-                      <Instagram className="h-4 w-4" />
+                      <InstagramIcon className="h-4 w-4" />
                     </span>
                     <div>
                       <p className="text-[11px] text-muted">
@@ -490,7 +526,7 @@ export function ContactFooter({ lang }: ContactFooterProps) {
               aria-label="LinkedIn"
               className="text-muted transition-colors hover:text-bronze"
             >
-              <Linkedin className="h-4 w-4" />
+              <LinkedinIcon className="h-4 w-4" />
             </a>
 
             <span className="h-4 w-px bg-white/12" aria-hidden="true" />
